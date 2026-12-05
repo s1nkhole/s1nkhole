@@ -67,9 +67,7 @@
 
 <img src="assets/telemetry.svg" width="100%" alt="GitHub telemetry: public repositories, followers, top languages" />
 
-<!-- SNAKE: включи после первого запуска workflow "Generate contribution snake"
 <img width="100%" src="https://raw.githubusercontent.com/s1nkhole/s1nkhole/output/snake-dark.svg" alt="Contribution snake" />
--->
 
 </div>
 
