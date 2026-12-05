@@ -1,61 +1,46 @@
-<!-- HEADER -->
 <div align="center">
 
-<pre align="center">
- _____ _       _     _           _      
-/  ___(_)     | |   | |         | |     
-\ `--. _ _ __ | | __| |__   ___ | | ___ 
- `--. \ | '_ \| |/ /| '_ \ / _ \| |/ _ \
-/\__/ / | | | |   < | | | | (_) | |  __/
-\____/|_|_| |_|_|\_\|_| |_|\___/|_|\___|
-</pre>
+<img src="assets/header.svg" width="100%" alt="s1nkhole — malware analysis · reverse engineering · systems security" />
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=16&duration=2400&pause=900&color=00E5FF&center=true&vCenter=true&width=700&lines=%3E+neural+link+established...;%3E+decrypting+identity+shard...;%3E+access+granted%3A+LEVEL_5_CLEARANCE;%3E+sinkhole_protocol+online+%E2%80%94+rerouting+traffic;%3E+capability+isolation%3A+enforced;%3E+welcome+to+the+grid%2C+operator)](https://git.io/typing-svg)
+<br/>
 
-![cyan-divider](https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif)
+![School](https://img.shields.io/badge/SCHOOL_21-SBER_%C2%B7_%C3%89COLE_42-006680?style=flat-square&labelColor=0d1117)
+![Track](https://img.shields.io/badge/TRACK-CYBERSECURITY-00B8D9?style=flat-square&labelColor=0d1117)
+![Focus](https://img.shields.io/badge/FOCUS-MALWARE_ANALYSIS-00E5FF?style=flat-square&labelColor=0d1117)
+![OS](https://img.shields.io/badge/DAILY_DRIVER-ARCH_LINUX-1793D1?style=flat-square&logo=archlinux&logoColor=white&labelColor=0d1117)
 
 </div>
 
----
+<br/>
 
-<!-- WHOAMI -->
-![IDENTITY.SYS](https://img.shields.io/badge/IDENTITY.SYS-00B8D9?style=for-the-badge&labelColor=0d1117)
+<img src="assets/s01.svg" width="100%" alt="01 — whoami" />
+<img src="assets/terminal.svg" width="100%" alt="s1nkhole — School 21, cybersecurity track, malware analysis, reverse engineering, systems security" />
 
-```json
-{
-  "handle"      : "s1nkhole",
-  "sector"      : "Russia // meatspace",
-  "faculty"     : "School 21 [Sber / École 42 network]",
-  "stage"       : "cybersecurity track — in progress",
-  "focus"       : "malware analysis, reverse engineering, systems security",
-  "status"      : "learning :: building :: breaking things"
-}
-```
+<br/>
 
-<details>
-<summary>🖥️ <code>guest@grid:~$</code> click to expand session log</summary>
+<img src="assets/s02.svg" width="100%" alt="02 — workflow" />
 
-```
-guest@grid:~$ whoami
-s1nkhole
+<img src="assets/workflow.svg" width="100%" alt="Workflow: sample → static analysis → reverse engineering → behavior fingerprinting → write-up → rebuild it better" />
 
-guest@grid:~$ ./scan_target.sh --self
-[+] base       : RU
-[+] track      : School 21 — cybersecurity
-[+] focus      : malware analysis, reverse engineering, systems security
-[+] status     : ONLINE
+<br/>
 
-guest@grid:~$ cat /var/log/motto.txt
-"break it → understand it → rebuild it better"
-```
+<img src="assets/s03.svg" width="100%" alt="03 — projects" />
 
-</details>
+<p align="center">
+  <a href="https://github.com/s1nkhole/s21-project-01-networking-gns3-wireshark"><img src="assets/p1.svg" width="32%" alt="s21-networking-01: VLSM subnetting, GNS3 topologies, Wireshark capture analysis" /></a>
+  <a href="https://github.com/s1nkhole/ctf-lens"><img src="assets/p2.svg" width="32%" alt="ctf-lens: CTF forensics file-analysis toolkit" /></a>
+  <img src="assets/p3.svg" width="32%" alt="CapGuardOS: capability-based microkernel OS on seL4 (private)" />
+</p>
+<p align="center">
+  <img src="assets/p4.svg" width="32%" alt="warped-chess-forge: modular chess-variant engine with MCTS (private)" />
+  <img src="assets/p5.svg" width="32%" alt="go-trojan-analysis: static analysis write-up of a real Go-based trojan (private)" />
+</p>
 
----
+<p align="center"><sub>🔒 Private repositories — architecture details and findings are not disclosed publicly.</sub></p>
 
-<!-- ARSENAL -->
-![ARSENAL.LOADOUT](https://img.shields.io/badge/ARSENAL.LOADOUT-00B8D9?style=for-the-badge&labelColor=0d1117)
+<br/>
 
+<img src="assets/s04.svg" width="100%" alt="04 — arsenal.loadout" />
 <div align="center">
 
 [![My Skills](https://skillicons.dev/icons?i=py,c,cpp,bash,arch,docker,git&theme=dark)](https://skillicons.dev)
@@ -69,61 +54,37 @@ guest@grid:~$ cat /var/log/motto.txt
 
 </div>
 
----
+<br/>
 
-<!-- PROJECTS -->
-![ACTIVE_PROCESSES](https://img.shields.io/badge/ACTIVE_PROCESSES-00B8D9?style=for-the-badge&labelColor=0d1117)
+<img src="assets/s05.svg" width="100%" alt="05 — targets" />
+<img src="assets/targets.svg" width="100%" alt="Interests: malware analysis, capability security, CTF, hardware hacking, networking" />
 
-```
-PID   NAME                  ACCESS    STATUS       DESCRIPTION
-0x01  s21-networking-01     PUBLIC    [COMPLETE]   VLSM subnetting, GNS3, Wireshark capture analysis
-0x02  ctf-lens              PUBLIC    [ACTIVE]     CTF forensics file-analysis toolkit // Python
-0x03  CapGuardOS            PRIVATE   [BUILDING]   capability-based microkernel OS on seL4
-0x04  warped-chess-forge    PRIVATE   [BUILDING]   modular chess-variant engine // C++ / MCTS
-0x05  go-trojan-analysis    PRIVATE   [COMPLETE]   static analysis writeup of a real Go-based trojan
-```
+<br/>
+
+<img src="assets/s06.svg" width="100%" alt="06 — telemetry" />
 
 <div align="center">
 
-📡 [`s21-project-01-networking-gns3-wireshark`](https://github.com/s1nkhole/s21-project-01-networking-gns3-wireshark) · 🔍 [`ctf-lens`](https://github.com/s1nkhole/ctf-lens)
+<img src="assets/telemetry.svg" width="100%" alt="GitHub telemetry: public repositories, followers, top languages" />
+
+<!-- SNAKE: включи после первого запуска workflow "Generate contribution snake"
+<img width="100%" src="https://raw.githubusercontent.com/s1nkhole/s1nkhole/output/snake-dark.svg" alt="Contribution snake" />
+-->
 
 </div>
 
-> `CapGuardOS` · `warped-chess-forge` · `go-based-trojan-static-analysis` — private repositories, architecture details and findings are not disclosed publicly.
+<br/>
 
----
-
-<!-- THREAT MODEL -->
-![TARGETS.CONF](https://img.shields.io/badge/TARGETS.CONF-00B8D9?style=for-the-badge&labelColor=0d1117)
-
-```ini
-[interests]
-malware_analysis    = ONLINE   ; static analysis, behavioral fingerprinting, RE
-capability_security = ONLINE   ; capability-based isolation, microkernel design
-ctf                 = ONLINE   ; forensics, stego, crypto, pwn
-hardware_hacking    = ACTIVE   ; ESP32, DSP chains, embedded electronics
-networking          = ONLINE   ; VLSM, routing, GNS3, packet analysis
-```
-
----
-
-<!-- CONTACT -->
-![UPLINK.CHANNELS](https://img.shields.io/badge/UPLINK.CHANNELS-00B8D9?style=for-the-badge&labelColor=0d1117)
-
-```
-Login   :: s1nkhole
-Plan    :: break it → understand it → rebuild it better
-
-[Email]  :: s1nkhole@proton.me
-[GitHub] :: github.com/s1nkhole
-```
+<img src="assets/s07.svg" width="100%" alt="07 — uplink" />
 
 <div align="center">
 
-```
-// transmission ends // grid status: nominal //
-```
+[![Website](https://img.shields.io/badge/WEBSITE-s1nkhole.is--a.dev-00B8D9?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=0d1117)](https://s1nkhole.is-a.dev/)
+[![Email](https://img.shields.io/badge/EMAIL-s1nkhole%40proton.me-6D4AFF?style=for-the-badge&logo=protonmail&logoColor=white&labelColor=0d1117)](mailto:s1nkhole@proton.me)
+[![GitHub](https://img.shields.io/badge/GITHUB-s1nkhole-00E5FF?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117)](https://github.com/s1nkhole)
 
-![neon-divider](https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif)
+<img src="assets/footer.svg" width="100%" alt="transmission ends — grid status: nominal" />
 
 </div>
+
+<!-- Graphics are generated by tools/build.py (python3 tools/build.py). -->
