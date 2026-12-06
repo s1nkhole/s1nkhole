@@ -310,6 +310,56 @@ def line():
     wrap("line.svg", W, H, "The line: what I do and what I never do in security work", b, GLOW + GRID)
 
 
+
+# ───────────────────────── ARSENAL (grouped icon sheet) ─────────────────────────
+# (label, simple-icons slug or None for a monogram tile, monogram text)
+ARSENAL = [
+    ("DEVELOPMENT", [("Python", "python"), ("Git", "git"), ("GitHub", "github"), ("Bash", "gnubash"), ("C++", "cplusplus"),
+                     ("C", "c"), ("Flask", "flask"), ("FastAPI", "fastapi"), ("GCC", None, "GCC"), ("Make", None, "MAKE"),
+                     ("CMake", "cmake"), ("Clang", "llvm")]),
+    ("DEVOPS & LINUX", [("Linux", "linux"), ("Docker", "docker"), ("Actions", "githubactions"), ("Nginx", "nginx"),
+                        ("Terraform", "terraform"), ("Grafana", "grafana"), ("Prometheus", "prometheus"),
+                        ("Arch", "archlinux"), ("Kali", "kalilinux")]),
+    ("TESTING & FUZZING", [("pytest", "pytest"), ("GoogleTest", None, "GTEST"), ("Valgrind", None, "VG"),
+                           ("ASAN", None, "ASAN"), ("AFL++", None, "AFL++"), ("libFuzzer", None, "LF")]),
+    ("SECURITY & NETWORK", [("Wireshark", "wireshark"), ("Nmap", None, "NMAP"), ("Burp Suite", "burpsuite"),
+                            ("Metasploit", "metasploit"), ("Hashcat", "hashcat"), ("Suricata", None, "SURI"),
+                            ("Wazuh", None, "WAZUH")]),
+    ("REVERSE & LOW-LEVEL", [("Ghidra", None, "GHIDRA"), ("Assembly", None, "ASM"), ("NASM", None, "NASM"), ("seL4", None, "seL4")]),
+]
+
+
+def arsenal():
+    icons = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "icons.json"), encoding="utf-8"))
+    T, GAP, PITCH = 64, 16, 158
+    H = 20 + len(ARSENAL) * PITCH
+    style = "@keyframes pl{0%,100%{stroke:#006680}50%{stroke:#00E5FF}}.tile{animation:pl 6s ease-in-out infinite}"
+    b = ""
+    k = 0
+    for g, (title, items) in enumerate(ARSENAL):
+        y0 = 10 + g * PITCH
+        tw = len(title) * 10.6
+        b += (f'<rect x="44" y="{y0+9}" width="11" height="11" rx="2" fill="{CY}"/>'
+              f'<text x="68" y="{y0+20}" font-size="14" font-weight="700" letter-spacing="3" fill="{DIM}">{esc(title)}</text>'
+              f'<path d="M{68+tw+14} {y0+15}H{W-44}" stroke="{LINE}" stroke-width="2"/>')
+        total = len(items) * T + (len(items) - 1) * GAP
+        x = (W - total) / 2
+        for it in items:
+            label, slug = it[0], it[1]
+            ty = y0 + 50
+            b += (f'<rect class="tile" style="animation-delay:{(k*0.37)%6:.2f}s" x="{x}" y="{ty}" width="{T}" height="{T}" rx="14" '
+                  f'fill="#0f1b22" stroke="{CY3}" stroke-width="1.6"/>')
+            if slug:
+                sc = 34 / 24
+                b += f'<path transform="translate({x+T/2-17} {ty+T/2-17}) scale({sc:.4f})" d="{icons[slug]["path"]}" fill="{CY}"/>'
+            else:
+                mono = it[2]; fs = 22 if len(mono) <= 3 else 16 if len(mono) <= 5 else 12.5
+                b += f'<text x="{x+T/2}" y="{ty+T/2+fs*0.36}" text-anchor="middle" font-size="{fs}" font-weight="700" fill="{CY2}">{esc(mono)}</text>'
+            b += f'<text x="{x+T/2}" y="{ty+T+20}" text-anchor="middle" font-size="11.5" fill="{DIM}">{esc(label)}</text>'
+            x += T + GAP
+            k += 1
+    wrap("arsenal.svg", W, H, "Arsenal: " + "; ".join(f"{t}: " + ", ".join(i[0] for i in its) for t, its in ARSENAL), b, "", style)
+
 header()
 for n, t, s in [("01", "WHOAMI", "OK"), ("02", "ARSENAL.LOADOUT", "ARMED"), ("03", "PROJECTS", "LIVE"),
                 ("04", "TELEMETRY", "LIVE"), ("05", "UPLINK", "OPEN")]:
@@ -323,4 +373,5 @@ card("p5.svg", "0x05", "go-trojan-analysis", "PRIVATE", "COMPLETE", ["Static ana
 telemetry()
 footer()
 line()
+arsenal()
 print("assets:", sorted(os.listdir(OUT)))
