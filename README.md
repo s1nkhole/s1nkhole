@@ -18,9 +18,19 @@
 
 <br/>
 
-<img src="assets/s02.svg" width="100%" alt="02 — workflow" />
+<img src="assets/s02.svg" width="100%" alt="02 — arsenal.loadout" />
+<div align="center">
 
-<img src="assets/workflow.svg" width="100%" alt="Workflow: sample → static analysis → reverse engineering → behavior fingerprinting → write-up → rebuild it better" />
+[![My Skills](https://skillicons.dev/icons?i=py,c,cpp,bash,arch,docker,git&theme=dark)](https://skillicons.dev)
+
+![Wireshark](https://img.shields.io/badge/WIRESHARK-006680?style=for-the-badge&logo=wireshark&logoColor=ffffff&labelColor=0d1117)
+![GDB](https://img.shields.io/badge/GDB-00B8D9?style=for-the-badge&labelColor=0d1117)
+![Ghidra](https://img.shields.io/badge/GHIDRA-00E5FF?style=for-the-badge&labelColor=0d1117)
+![radare2](https://img.shields.io/badge/RADARE2-0d1117?style=for-the-badge&labelColor=00B8D9)
+![Wazuh](https://img.shields.io/badge/WAZUH_SIEM-00A9E0?style=for-the-badge&labelColor=0d1117)
+![seL4](https://img.shields.io/badge/seL4_MICROKERNEL-00E5FF?style=for-the-badge&labelColor=0d1117)
+
+</div>
 
 <br/>
 
@@ -40,28 +50,11 @@
 
 <br/>
 
-<img src="assets/s04.svg" width="100%" alt="04 — arsenal.loadout" />
-<div align="center">
-
-[![My Skills](https://skillicons.dev/icons?i=py,c,cpp,bash,arch,docker,git&theme=dark)](https://skillicons.dev)
-
-![Wireshark](https://img.shields.io/badge/WIRESHARK-006680?style=for-the-badge&logo=wireshark&logoColor=ffffff&labelColor=0d1117)
-![GDB](https://img.shields.io/badge/GDB-00B8D9?style=for-the-badge&labelColor=0d1117)
-![Ghidra](https://img.shields.io/badge/GHIDRA-00E5FF?style=for-the-badge&labelColor=0d1117)
-![radare2](https://img.shields.io/badge/RADARE2-0d1117?style=for-the-badge&labelColor=00B8D9)
-![Wazuh](https://img.shields.io/badge/WAZUH_SIEM-00A9E0?style=for-the-badge&labelColor=0d1117)
-![seL4](https://img.shields.io/badge/seL4_MICROKERNEL-00E5FF?style=for-the-badge&labelColor=0d1117)
-
-</div>
+<img src="assets/line.svg" width="100%" alt="The line: what I do and what I never do in security work" />
 
 <br/>
 
-<img src="assets/s05.svg" width="100%" alt="05 — targets" />
-<img src="assets/targets.svg" width="100%" alt="Interests: malware analysis, capability security, CTF, hardware hacking, networking" />
-
-<br/>
-
-<img src="assets/s06.svg" width="100%" alt="06 — telemetry" />
+<img src="assets/s04.svg" width="100%" alt="04 — telemetry" />
 
 <div align="center">
 
@@ -69,11 +62,15 @@
 
 <img width="100%" src="https://raw.githubusercontent.com/s1nkhole/s1nkhole/output/snake-dark.svg" alt="Contribution snake" />
 
+<p align="center">
+  <img src="assets/globe.gif" width="640" alt="Rotating Earth with uplinks from sector RU to world nodes" />
+</p>
+
 </div>
 
 <br/>
 
-<img src="assets/s07.svg" width="100%" alt="07 — uplink" />
+<img src="assets/s05.svg" width="100%" alt="05 — uplink" />
 
 <div align="center">
 

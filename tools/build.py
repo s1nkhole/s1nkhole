@@ -194,29 +194,6 @@ def card(fn, pid, name, access, status, desc, tags):
     wrap(fn, CW, CH, f"{name}: {' '.join(desc)}", b)
 
 
-# ───────────────────────── TARGETS ─────────────────────────
-def targets():
-    rows = [("malware_analysis", "static analysis, behavioral fingerprinting, RE", "ONLINE"),
-            ("capability_security", "capability-based isolation, microkernel design", "ONLINE"),
-            ("ctf", "forensics, stego, crypto, pwn", "ONLINE"),
-            ("hardware_hacking", "ESP32, DSP chains, embedded electronics", "ACTIVE"),
-            ("networking", "VLSM, routing, GNS3, packet analysis", "ONLINE"),
-            ("goal.role", "junior malware analyst / AV-lab intern", "TARGET")]
-    H = 30 + len(rows) * 46 + 14
-    col = {"ONLINE": CY2, "ACTIVE": CY, "TARGET": AMB}
-    b = f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="12" fill="{PANEL}" stroke="{LINE}" stroke-width="1.5"/>'
-    for i, (n, c, s) in enumerate(rows):
-        y = 30 + i * 46
-        if i:
-            b += f'<path d="M24 {y-8}H{W-24}" stroke="{LINE}"/>'
-        b += (f'<circle cx="38" cy="{y+14}" r="4.5" fill="{col[s]}"><animate attributeName="opacity" values="1;.25;1" dur="{1.6+i*.3:.1f}s" repeatCount="indefinite"/></circle>'
-              f'<text x="62" y="{y+19}" font-size="17" font-weight="700" fill="#fff">{n}</text>'
-              f'<text x="330" y="{y+19}" font-size="14" fill="{DIM}">; {esc(c)}</text>'
-              f'<rect x="{W-140}" y="{y+2}" width="112" height="26" rx="13" fill="{col[s]}" fill-opacity=".12" stroke="{col[s]}" stroke-opacity=".7"/>'
-              f'<text x="{W-84}" y="{y+20}" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2" fill="{col[s]}">{s}</text>')
-    wrap("targets.svg", W, H, "Interests: malware analysis, capability security, CTF, hardware hacking, networking. Goal: junior malware analyst", b)
-
-
 # ───────────────────────── FOOTER ─────────────────────────
 def footer():
     H = 120
@@ -229,39 +206,6 @@ def footer():
          f'</text><rect x="{W/2+284}" y="26" width="10" height="17" fill="{CY}"><animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></rect>')
     wrap("footer.svg", W, H, "transmission ends, grid status nominal", b, GLOW, style)
 
-
-
-# ───────────────────────── WORKFLOW DIAGRAM ─────────────────────────
-def workflow():
-    nodes = [("01", "SAMPLE", ["target intake"]), ("02", "STATIC", ["strings · headers", "imports"]),
-             ("03", "REVERSE", ["Ghidra · radare2", "GDB"]), ("04", "BEHAVIOR", ["fingerprinting"]),
-             ("05", "WRITE-UP", ["findings &", "detection ideas"]), ("06", "REBUILD", ["build it better"])]
-    nw, gap, y, nh = 124, 34, 26, 98
-    x0 = (W - (6 * nw + 5 * gap)) / 2
-    H = 206
-    style = ("@keyframes pl{0%,100%{stroke:#006680}50%{stroke:#00E5FF}}.node{animation:pl 6s ease-in-out infinite}"
-             "@keyframes fl{to{stroke-dashoffset:-18}}.flow{stroke-dasharray:5 4;animation:fl 1s linear infinite}")
-    b = (f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="12" fill="{PANEL}" stroke="{LINE}" stroke-width="1.5"/>'
-         f'<rect width="{W}" height="{H}" rx="12" fill="url(#grid)"/>')
-    cx = []
-    for i, (n, t, subs) in enumerate(nodes):
-        x = x0 + i * (nw + gap)
-        cx.append(x + nw / 2)
-        b += (f'<rect class="node" style="animation-delay:{i*0.8:.1f}s" x="{x}" y="{y}" width="{nw}" height="{nh}" rx="10" fill="#0f1b22" stroke="{CY3}" stroke-width="1.6"/>'
-              f'<text x="{x+12}" y="{y+22}" font-size="11" fill="{DIM}" letter-spacing="2">{n}</text>'
-              f'<text x="{x+nw/2}" y="{y+52}" text-anchor="middle" font-size="15" font-weight="700" fill="{CY}" letter-spacing="1">{t}</text>')
-        for j, sub in enumerate(subs):
-            b += f'<text x="{x+nw/2}" y="{y+72+j*15}" text-anchor="middle" font-size="11.5" fill="{TXT}">{esc(sub)}</text>'
-        if i < 5:
-            a, e, ym = x + nw + 4, x + nw + gap - 3, y + nh / 2
-            b += (f'<path class="flow" d="M{a} {ym}H{e-7}" stroke="{CY2}" stroke-width="2" fill="none"/>'
-                  f'<path d="M{e-8} {ym-5}L{e} {ym}L{e-8} {ym+5}Z" fill="{CY2}"/>')
-    yb, yl = y + nh, y + nh + 38
-    b += (f'<path class="flow" d="M{cx[5]} {yb+3}V{yl}H{cx[0]}V{yb+11}" stroke="{CY3}" stroke-width="2" fill="none"/>'
-          f'<path d="M{cx[0]-5} {yb+12}L{cx[0]} {yb+3}L{cx[0]+5} {yb+12}Z" fill="{CY3}"/>'
-          f'<rect x="{W/2-62}" y="{yl-12}" width="124" height="24" rx="12" fill="{PANEL}" stroke="{CY3}"/>'
-          f'<text x="{W/2}" y="{yl+4}" text-anchor="middle" font-size="12" letter-spacing="2" fill="{CY2}">new tools</text>')
-    wrap("workflow.svg", W, H, "Workflow: sample, static analysis, reverse engineering, behavior fingerprinting, write-up, rebuild it better", b, GRID, style)
 
 
 # ───────────────────────── TELEMETRY (real GitHub data) ─────────────────────────
@@ -340,9 +284,35 @@ def telemetry():
     wrap("telemetry.svg", W, H, f"GitHub telemetry: {d['repos']} public repos, {d['followers']} followers", b, GLOW)
 
 
+# ───────── THE LINE ─────────
+DO = ["Analyze samples in isolated, offline labs", "Publish behavior, detections and write-ups",
+      "Report findings to vendors and upstream", "Document what I learn so others can reuse it"]
+DONT = ["Distribute live malware or working exploits", "Test systems without explicit permission",
+        "Publish others' private samples or data", "Build tools that target people, not threats"]
+
+
+def line():
+    H = 330
+    b = (f'<rect x=".75" y=".75" width="{W-1.5}" height="{H-1.5}" rx="12" fill="{PANEL}" stroke="{LINE}" stroke-width="1.5"/>'
+         f'<rect width="{W}" height="{H}" rx="12" fill="url(#grid)"/>'
+         f'<text x="{W/2}" y="52" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="8" fill="{CY}" filter="url(#glow)">THE LINE</text>'
+         f'<text x="{W/2}" y="78" text-anchor="middle" font-size="13" fill="{DIM}">what I do — and what I never do</text>'
+         f'<path d="M{W/2} 100V270" stroke="{LINE}" stroke-width="1.5" stroke-dasharray="4 5"/>')
+    for col, head, items, x0, mark in [(CY, "I DO", DO, 44, "✓"), (AMB, "I DON'T", DONT, W / 2 + 36, "✕")]:
+        b += f'<text x="{x0}" y="116" font-size="14" font-weight="700" letter-spacing="4" fill="{col}">{esc(head)}</text>'
+        for i, t in enumerate(items):
+            y = 152 + i * 38
+            b += (f'<circle cx="{x0+9}" cy="{y-5}" r="10" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-opacity=".7"/>'
+                  f'<text x="{x0+9}" y="{y}" text-anchor="middle" font-size="12" font-weight="700" fill="{col}">{mark}</text>'
+                  f'<text x="{x0+30}" y="{y}" font-size="15" fill="{TXT}">{esc(t)}</text>')
+    b += (f'<path d="M44 288H{W-44}" stroke="{LINE}"/>'
+          f'<text x="{W/2}" y="314" text-anchor="middle" font-size="14" letter-spacing="2" fill="{CY2}">break it → understand it → rebuild it better</text>')
+    wrap("line.svg", W, H, "The line: what I do and what I never do in security work", b, GLOW + GRID)
+
+
 header()
-for n, t, s in [("01", "WHOAMI", "OK"), ("02", "WORKFLOW", "OK"), ("03", "PROJECTS", "LIVE"),
-                ("04", "ARSENAL.LOADOUT", "ARMED"), ("05", "TARGETS", "LOCKED"), ("06", "TELEMETRY", "LIVE"), ("07", "UPLINK", "OPEN")]:
+for n, t, s in [("01", "WHOAMI", "OK"), ("02", "ARSENAL.LOADOUT", "ARMED"), ("03", "PROJECTS", "LIVE"),
+                ("04", "TELEMETRY", "LIVE"), ("05", "UPLINK", "OPEN")]:
     section(n, t, s)
 terminal()
 card("p1.svg", "0x01", "s21-networking-01", "PUBLIC", "COMPLETE", ["VLSM subnetting, GNS3 topologies,", "Wireshark capture analysis"], ["GNS3", "Wireshark", "VLSM"])
@@ -350,8 +320,7 @@ card("p2.svg", "0x02", "ctf-lens", "PUBLIC", "ACTIVE", ["CTF forensics file-anal
 card("p3.svg", "0x03", "CapGuardOS", "PRIVATE", "BUILDING", ["Capability-based microkernel", "OS on seL4"], ["seL4", "C", "capabilities"])
 card("p4.svg", "0x04", "warped-chess-forge", "PRIVATE", "BUILDING", ["Modular chess-variant engine", "with MCTS search"], ["C++", "MCTS"])
 card("p5.svg", "0x05", "go-trojan-analysis", "PRIVATE", "COMPLETE", ["Static analysis write-up of a", "real Go-based trojan"], ["Go", "RE", "static analysis"])
-workflow()
-targets()
 telemetry()
 footer()
+line()
 print("assets:", sorted(os.listdir(OUT)))
