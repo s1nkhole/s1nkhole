@@ -26,16 +26,29 @@
 <img src="assets/s03.svg" width="100%" alt="03 — projects" />
 
 <p align="center">
-  <a href="https://github.com/s1nkhole/s21-project-01-networking-gns3-wireshark"><img src="assets/p1.svg" width="32%" alt="s21-networking-01: VLSM subnetting, GNS3 topologies, Wireshark capture analysis" /></a>
-  <a href="https://github.com/s1nkhole/ctf-lens"><img src="assets/p2.svg" width="32%" alt="ctf-lens: CTF forensics file-analysis toolkit" /></a>
-  <img src="assets/p3.svg" width="32%" alt="CapGuardOS: capability-based microkernel OS on seL4 (private)" />
-</p>
-<p align="center">
-  <img src="assets/p4.svg" width="32%" alt="warped-chess-forge: modular chess-variant engine with MCTS (private)" />
-  <img src="assets/p5.svg" width="32%" alt="go-trojan-analysis: static analysis write-up of a real Go-based trojan (private)" />
+  <a href="https://github.com/s1nkhole/ctf-lens"><img src="assets/p1.svg" width="32%" alt="ctf-lens: static analysis of CTF files" /></a>
+  <a href="https://github.com/s1nkhole/webrat-salat-analysis"><img src="assets/p2.svg" width="32%" alt="webrat-salat-analysis: static analysis of WebRAT / Salat Stealer" /></a>
+  <a href="https://github.com/s1nkhole/CapGuardOS"><img src="assets/p3.svg" width="32%" alt="CapGuardOS: capability-based userland on seL4" /></a>
 </p>
 
-<p align="center"><sub>🔒 Private repositories — architecture details and findings are not disclosed publicly.</sub></p>
+<p align="center">
+  <a href="https://github.com/s1nkhole/s21-project-01-networking-gns3-wireshark"><img src="assets/p4.svg" width="32%" alt="s21-networking-01: School 21 networking project, VLSM, GNS3, Wireshark" /></a>
+  <a href="https://github.com/s1nkhole/url-uptime-monitor"><img src="assets/p5.svg" width="32%" alt="url-uptime-monitor: URL availability monitor" /></a>
+  <a href="https://github.com/s1nkhole/delonko-api"><img src="assets/p6.svg" width="32%" alt="delonko-api: REST API for NGO project accounting" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/s1nkhole/electricity-check-skill"><img src="assets/p7.svg" width="32%" alt="electricity-check-skill: GigaCowork skill for electricity charges checks" /></a>
+  <a href="https://github.com/s1nkhole/korni-ds-test-task"><img src="assets/p8.svg" width="32%" alt="korni-ds-test-task: answer checker, program ranking, materials calculator" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/FurrOS-linux/FurrOS"><img src="assets/p9.svg" width="32%" alt="FurrOS: Linux distribution, fork with my contributions" /></a>
+  <a href="https://github.com/walidboulanouar/freefall"><img src="assets/p10.svg" width="32%" alt="freefall: voice and screen agent, fork with my contributions" /></a>
+  <a href="https://github.com/torvalds/linux"><img src="assets/p11.svg" width="32%" alt="linux: the Linux kernel, fork with my patches" /></a>
+</p>
+
+<p align="center"><sub>🟣 FORK — contributions to open-source projects I don't own.</sub></p>
 
 <br/>
 

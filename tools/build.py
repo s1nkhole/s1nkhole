@@ -168,9 +168,10 @@ def terminal():
 # ───────────────────────── PROJECT CARDS ─────────────────────────
 def card(fn, pid, name, access, status, desc, tags):
     CW, CH = 300, 198
-    sc = {"COMPLETE": CY2, "ACTIVE": CY, "BUILDING": AMB}[status]
+    VIO = "#a78bfa"
+    sc = {"COMPLETE": CY2, "ACTIVE": CY, "BUILDING": AMB, "CONTRIBUTOR": VIO}[status]
     priv = access == "PRIVATE"
-    ac = DIM if priv else CY
+    ac = DIM if priv else (VIO if access == "FORK" else CY)
     aw = len(access) * 7.6 + 22
     sw = len(status) * 8.4 + 44
     b = (f'<rect x=".75" y=".75" width="{CW-1.5}" height="{CH-1.5}" rx="11" fill="{PANEL}" stroke="{LINE}" stroke-width="1.5"/>'
@@ -178,7 +179,7 @@ def card(fn, pid, name, access, status, desc, tags):
          f'<text x="20" y="35" font-size="12" fill="{DIM}" letter-spacing="2">{pid}</text>'
          f'<rect x="{CW-20-aw}" y="20" width="{aw}" height="22" rx="11" fill="none" stroke="{ac}" stroke-opacity=".6"/>'
          f'<text x="{CW-20-aw/2}" y="35" text-anchor="middle" font-size="11" fill="{ac}" letter-spacing="1.5">{access}</text>'
-         f'<text x="20" y="72" font-size="19" font-weight="700" fill="#ffffff">{esc(name)}</text>'
+         f'<text x="20" y="72" font-size="{min(19, 258 / (0.6 * len(name))):.1f}" font-weight="700" fill="#ffffff">{esc(name)}</text>'
          f'<rect x="20" y="86" width="{sw}" height="24" rx="12" fill="{sc}" fill-opacity=".12" stroke="{sc}" stroke-opacity=".7"/>'
          f'<circle cx="35" cy="98" r="4" fill="{sc}">'
          + ('' if status == "COMPLETE" else '<animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/>') +
@@ -365,11 +366,17 @@ for n, t, s in [("01", "WHOAMI", "OK"), ("02", "ARSENAL.LOADOUT", "ARMED"), ("03
                 ("04", "TELEMETRY", "LIVE"), ("05", "UPLINK", "OPEN")]:
     section(n, t, s)
 terminal()
-card("p1.svg", "0x01", "s21-networking-01", "PUBLIC", "COMPLETE", ["VLSM subnetting, GNS3 topologies,", "Wireshark capture analysis"], ["GNS3", "Wireshark", "VLSM"])
-card("p2.svg", "0x02", "ctf-lens", "PUBLIC", "ACTIVE", ["CTF forensics file-analysis", "toolkit"], ["Python", "CTF", "forensics"])
-card("p3.svg", "0x03", "CapGuardOS", "PRIVATE", "BUILDING", ["Capability-based microkernel", "OS on seL4"], ["seL4", "C", "capabilities"])
-card("p4.svg", "0x04", "warped-chess-forge", "PRIVATE", "BUILDING", ["Modular chess-variant engine", "with MCTS search"], ["C++", "MCTS"])
-card("p5.svg", "0x05", "go-trojan-analysis", "PRIVATE", "COMPLETE", ["Static analysis write-up of a", "real Go-based trojan"], ["Go", "RE", "static analysis"])
+card("p1.svg", "0x01", "ctf-lens", "PUBLIC", "ACTIVE", ["Static analysis of CTF files:", "flags, stego, PE/ELF, PCAP"], ["Python", "CTF", "PE/ELF"])
+card("p2.svg", "0x02", "webrat-salat-analysis", "PUBLIC", "COMPLETE", ["Static analysis of WebRAT /", "Salat Stealer: C2, IOC, YARA"], ["malware RE", "YARA", "IOC"])
+card("p3.svg", "0x03", "CapGuardOS", "PUBLIC", "BUILDING", ["Capability-based userland on", "seL4, isolated components"], ["seL4", "C", "AArch64"])
+card("p4.svg", "0x04", "s21-networking-01", "PUBLIC", "COMPLETE", ["VLSM addressing, GNS3 lab,", "ARP/ICMP traffic in Wireshark"], ["School 21", "GNS3", "Wireshark"])
+card("p5.svg", "0x05", "url-uptime-monitor", "PUBLIC", "COMPLETE", ["URL availability monitor: API,", "Prometheus metrics, Grafana"], ["FastAPI", "Docker", "Terraform"])
+card("p6.svg", "0x06", "delonko-api", "PUBLIC", "COMPLETE", ["REST API for NGO project", "accounting and reports"], ["FastAPI", "PostgreSQL", "Alembic"])
+card("p7.svg", "0x07", "electricity-check-skill", "PUBLIC", "COMPLETE", ["GigaCowork skill: checks power", "charges against norms"], ["Python", "openpyxl", "Excel"])
+card("p8.svg", "0x08", "korni-ds-test-task", "PUBLIC", "COMPLETE", ["Rule-based answer checker,", "program ranking, materials"], ["Python", "pytest", "heuristics"])
+card("p9.svg", "0x09", "FurrOS", "FORK", "CONTRIBUTOR", ["Linux distribution for x86_64,", "desktop chosen at install"], ["Linux", "Arch", "installer"])
+card("p10.svg", "0x0A", "freefall", "FORK", "CONTRIBUTOR", ["Voice and screen agent that", "works with any model"], ["Python", "AI agent", "macOS"])
+card("p11.svg", "0x0B", "linux", "FORK", "CONTRIBUTOR", ["The Linux kernel source tree", "fork for upstream patches"], ["C", "kernel", "KSPP"])
 telemetry()
 footer()
 line()
